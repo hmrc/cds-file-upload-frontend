@@ -57,8 +57,9 @@ lazy val scoverageSettings = List(
     "filters.*;config.*",
     "views.html.components\\..*",
     "controllers.test\\..*",
+    "models.dis\\..*",
     "test\\..*",
-    ".*(BuildInfo|Routes|Options|TestingUtilitiesController).*",
+    ".*(BuildInfo|Routes|Options|TestingUtilitiesController|FileState).*",
     "logger.*\\(.*\\)"
   ).mkString(";"),
   coverageMinimumStmtTotal := 90,

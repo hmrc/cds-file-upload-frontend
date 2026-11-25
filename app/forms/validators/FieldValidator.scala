@@ -19,13 +19,10 @@ package forms.validators
 object FieldValidator {
 
   implicit class PredicateOpsForBooleans[A](first: Boolean) {
-    def and(second: A => Boolean): A => Boolean =
-      (arg: A) => first && second(arg)
+
 
     def and(second: Boolean): Boolean = first && second
 
-    def or(second: A => Boolean): A => Boolean =
-      (arg: A) => first || second(arg)
 
     def or(second: Boolean): Boolean = first || second
   }
