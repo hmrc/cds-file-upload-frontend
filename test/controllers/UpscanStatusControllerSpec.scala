@@ -44,7 +44,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
   private val cdsFileUploadConnector = mock[CdsFileUploadConnector]
   private val mockCustomsDeclarationsService = mock[CustomsDeclarationsService]
   private val mockCustomsDeclarationsConnector = mock[CustomsDeclarationsConnector]
-  private val batchId = UUID.randomUUID().toString
+  private val fileUploadJourneyId = UUID.randomUUID().toString
 
   private val responseGen: Gen[(FileUpload, FileUploadResponse)] =
     for {
@@ -115,7 +115,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
           .thenReturn(Future.successful(fileUploadResponse))
 
         forAll(waitingGen) { case (_, _, response) =>
-          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
+          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), fileUploadJourneyId = Some(fileUploadJourneyId))
 
           val result = controller(fakeDataRetrievalAction(answers)).onPageLoad(fakeRequest)
 
@@ -195,7 +195,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
     "redirect to UploadYourFilesReceiptController if uploaded successfully" in {
       val fileUpload1 = FileUpload("ref1", Uploaded, filename = "file1", id = "ref1")
       val response = FileUploadResponse(List(fileUpload1))
-      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
+      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), fileUploadJourneyId = Some(fileUploadJourneyId))
       when(mockCustomsDeclarationsConnector.completeBatch(any(), any(), any())(using any()))
         .thenReturn(Future.successful(()))
       when(cdsFileUploadConnector.getNotification(meq("ref1"))(any()))
@@ -208,7 +208,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
     "redirect to ErrorPageController if failed notification received" in {
       val fileUpload1 = FileUpload("ref1", Uploaded, filename = "file1", id = "ref1")
       val response = FileUploadResponse(List(fileUpload1))
-      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
+      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), fileUploadJourneyId = Some(fileUploadJourneyId))
       when(mockCustomsDeclarationsConnector.completeBatch(any(), any(), any())(using any()))
         .thenReturn(Future.successful(()))
       when(cdsFileUploadConnector.getNotification(meq("ref1"))(any()))
@@ -222,7 +222,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
       val fileUpload1 = FileUpload("ref1", Uploaded, filename = "file1", id = "ref1")
       val response = FileUploadResponse(List(fileUpload1))
 
-      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
+      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), fileUploadJourneyId = Some(fileUploadJourneyId))
 
       when(mockCustomsDeclarationsConnector.completeBatch(any(), any(), any())(using any()))
         .thenReturn(Future.successful(()))
@@ -244,7 +244,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
       val fileUpload3 = FileUpload("ref3", Waiting(UploadRequest("href", Map.empty)), id = "ref3")
 
       val response = FileUploadResponse(List(fileUpload1, fileUpload2, fileUpload3))
-      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
+      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), fileUploadJourneyId = Some(fileUploadJourneyId))
 
       val result = controller(fakeDataRetrievalAction(answers)).remove(fileUpload1.reference)(fakeRequest)
       status(result) mustBe SEE_OTHER
@@ -256,7 +256,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
       val fileUpload3 = FileUpload("ref3", Waiting(UploadRequest("href", Map.empty)), id = "ref3")
 
       val response = FileUploadResponse(List(fileUpload1, fileUpload2, fileUpload3))
-      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
+      val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), fileUploadJourneyId = Some(fileUploadJourneyId))
 
       val result = controller(fakeDataRetrievalAction(answers)).remove("ref4")(fakeRequest)
       status(result) mustBe SEE_OTHER

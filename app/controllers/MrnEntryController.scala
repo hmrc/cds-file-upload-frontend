@@ -64,11 +64,11 @@ class MrnEntryController @Inject() (
         .getOrElse(invalidMrnResponse(mrn))
     }
   private def updateUserAnswersAndRedirect(mrn: MRN, userAnswers: FileUploadAnswers)(using request: DataRequest[AnyContent]): Future[Result] = {
-    val batchId =
-      if (userAnswers.mrn.contains(mrn) && userAnswers.batchId.isDefined) userAnswers.batchId
+    val fileUploadJourneyId =
+      if (userAnswers.mrn.contains(mrn) && userAnswers.fileUploadJourneyId.isDefined) userAnswers.fileUploadJourneyId
       else Some(UUID.randomUUID().toString)
 
-    answersService.findOneAndReplace(userAnswers.copy(mrn = Some(mrn), batchId = batchId)).map { _ =>
+    answersService.findOneAndReplace(userAnswers.copy(mrn = Some(mrn), fileUploadJourneyId = fileUploadJourneyId)).map { _ =>
       Redirect(routes.ContactDetailsController.onPageLoad).addingToSession(SessionHelper.ANSWER_CACHE_ID -> userAnswers.uuid)
     }
   }

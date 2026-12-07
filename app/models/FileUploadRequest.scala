@@ -20,13 +20,13 @@ import java.util.UUID
 
 import scala.xml.Elem
 
-final case class FileUploadRequest(declarationId: MRN, files: Seq[FileUploadFile], batchId: String) {
+final case class FileUploadRequest(declarationId: MRN, files: Seq[FileUploadFile], fileUploadJourneyId: String) {
 
   def toXml: Elem =
     <FileUploadRequest xmlns="hmrc:fileupload">
       <DeclarationID>{declarationId.value}</DeclarationID>
       <FileGroupSize>{files.length}</FileGroupSize>
-      <BatchID>{batchId}</BatchID>
+      <FileUploadJourneyId>{fileUploadJourneyId}</FileUploadJourneyId>
       <Files>{files.map(_.toXml)}</Files>
     </FileUploadRequest>
 }

@@ -18,10 +18,10 @@ package models
 
 import scala.xml.Elem
 
-case class FileUploadCompleteRequest(batchId: String, references: Seq[String]) {
+case class FileUploadCompleteRequest(fileUploadJourneyID: String, references: Seq[String]) {
 
   def toXml: Elem = <FileUploadCompleteRequest xmlns="hmrc:fileupload">
-    <BatchID>{batchId}</BatchID>
+    <FileUploadJourneyID>{fileUploadJourneyID}</FileUploadJourneyID>
     <Files>{references.map(reference => <File><Reference>{reference}</Reference></File>)}</Files>
   </FileUploadCompleteRequest>
 

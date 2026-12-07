@@ -58,8 +58,8 @@ class CustomsDeclarationsConnector @Inject() (appConfig: AppConfig, httpClientV2
       )
   }
 
-  def completeBatch(eori: String, batchId: String, references: Seq[String])(using HeaderCarrier): Future[Unit] = {
-    val body = FileUploadCompleteRequest(batchId, references).toXml.mkString
+  def completeBatch(eori: String, fileUploadJourneyId: String, references: Seq[String])(using HeaderCarrier): Future[Unit] = {
+    val body = FileUploadCompleteRequest(fileUploadJourneyId, references).toXml.mkString
 
     post[String, HttpResponse](completeUrl, body, headers(eori)).map(_ => ())
   }

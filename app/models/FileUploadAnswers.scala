@@ -22,15 +22,15 @@ import repositories.ZonedDateTimeFormat.{zonedDateTimeReads, zonedDateTimeWrites
 import java.time.{ZoneOffset, ZonedDateTime}
 
 case class FileUploadAnswers(
-  eori: String,
-  uuid: String,
-  mrn: Option[MRN] = None,
-  contactDetails: Option[ContactDetails] = None,
-  fileUploadCount: Option[FileUploadCount] = None,
-  fileUploadResponse: Option[FileUploadResponse] = None,
-  batchId: Option[String] = None,
-  updated: ZonedDateTime = ZonedDateTime.now(ZoneOffset.UTC),
-  mrnPageRefererUrl: Option[String] = None
+                              eori: String,
+                              uuid: String,
+                              mrn: Option[MRN] = None,
+                              contactDetails: Option[ContactDetails] = None,
+                              fileUploadCount: Option[FileUploadCount] = None,
+                              fileUploadResponse: Option[FileUploadResponse] = None,
+                              fileUploadJourneyId: Option[String] = None,
+                              updated: ZonedDateTime = ZonedDateTime.now(ZoneOffset.UTC),
+                              mrnPageRefererUrl: Option[String] = None
 )
 
 object FileUploadAnswers {

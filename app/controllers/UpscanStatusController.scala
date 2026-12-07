@@ -126,19 +126,19 @@ class UpscanStatusController @Inject() (
     if (uploaded.isEmpty)
       Future.successful(Redirect(routes.UpscanStatusController.onPageLoad))
     else
-      request.userAnswers.batchId match {
+      request.userAnswers.fileUploadJourneyId match {
         case None          =>
           Future.successful(Redirect(routes.ErrorPageController.error))
-        case Some(batchId) =>
+        case Some(fileUploadJourneyId) =>
           //Send message to finish the batch
-          completeBatch(batchId, uploaded)
+          completeBatch(fileUploadJourneyId, uploaded)
       }
   }
 
-  private def completeBatch(batchId: String, uploaded: List[FileUpload])(
+  private def completeBatch(fileUploadJourneyId: String, uploaded: List[FileUpload])(
     using request: FileUploadResponseRequest[_]
   ): Future[Result] =
-    customsDeclarationsConnector.completeBatch(request.eori, batchId, uploaded.map(_.reference)).flatMap { _ =>
+    customsDeclarationsConnector.completeBatch(request.eori, fileUploadJourneyId, uploaded.map(_.reference)).flatMap { _ =>
       allFilesUploaded(uploaded)
     }
 
@@ -147,11 +147,11 @@ class UpscanStatusController @Inject() (
       case Some(FileUpload(_, Waiting(uploadRequest), _, _)) =>
         Future.successful(Some(uploadRequest))
       case _ =>
-        request.userAnswers.batchId match {
+        request.userAnswers.fileUploadJourneyId match {
           case None =>
-            throw new IllegalStateException("No batchId in the session")
-          case Some(batchId) =>
-            customsDeclarationsService.initiateSingleFileBatch(request.eori, request.request.mrn, batchId).flatMap { response =>
+            throw new IllegalStateException("No fileUploadJourneyId in the session")
+          case Some(fileUploadJourneyId) =>
+            customsDeclarationsService.initiateSingleFileBatch(request.eori, request.request.mrn, fileUploadJourneyId).flatMap { response =>
               response.files match {
                 case (file @ FileUpload(_, Waiting(uploadRequest), _, _)) :: Nil =>
                   val answers = request.userAnswers.copy(fileUploadResponse = Some(FileUploadResponse(files :+ file)))
