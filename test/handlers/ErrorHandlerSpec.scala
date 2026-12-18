@@ -20,11 +20,13 @@ import base.UnitSpec
 import config.ServiceUrls
 import controllers.routes.UnauthorisedController
 import models.AuthKey.enrolment
+import models.UnauthorisedReason.UserIsAgent
+import models.exceptions.InvalidFeatureStateException
 import org.mockito.Mockito.when
 import org.scalatestplus.mockito.MockitoSugar.mock
 import play.api.http.{HeaderNames, Status}
 import play.api.test.Helpers.stubMessagesApi
-import uk.gov.hmrc.auth.core.{InsufficientEnrolments, NoActiveSession}
+import uk.gov.hmrc.auth.core.{InsufficientEnrolments, NoActiveSession, UnsupportedAffinityGroup}
 import views.html.error_template
 
 import scala.concurrent.ExecutionContext.global
@@ -52,6 +54,22 @@ class ErrorHandlerSpec extends UnitSpec {
       val result = errorHandler.resolveError(fakeRequest, InsufficientEnrolments(enrolment)).futureValue
       result.header.status must be(Status.SEE_OTHER)
       result.header.headers.get(HeaderNames.LOCATION) must be(Some(UnauthorisedController.onPageLoad.url))
+    }
+
+    "handle an UnsupportedAffinityGroup exception" in {
+      val result = errorHandler.resolveError(fakeRequest, UnsupportedAffinityGroup(enrolment)).futureValue
+      result.header.status must be(Status.SEE_OTHER)
+      result.header.headers.get(HeaderNames.LOCATION) must be(Some(UnauthorisedController.onAgentKickOut(UserIsAgent).url))
+    }
+
+    "handle an InvalidFeatureStateException exception" in {
+      val result = errorHandler.resolveError(fakeRequest, InvalidFeatureStateException).futureValue
+      result.header.status must be(Status.NOT_FOUND)
+    }
+
+    "handle a RuntimeException exception" in {
+      val result = errorHandler.resolveError(fakeRequest, RuntimeException()).futureValue
+      result.header.status must be(Status.INTERNAL_SERVER_ERROR)
     }
   }
 }

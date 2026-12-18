@@ -16,7 +16,7 @@
 
 package models
 
-import play.api.mvc.Request
+import play.api.mvc.{Request, Session}
 
 object SessionHelper {
 
@@ -25,5 +25,8 @@ object SessionHelper {
 
   def getValue(key: String)(implicit request: Request[_]): Option[String] =
     request.session.data.get(key)
+
+  def removeValue(key: String)(implicit request: Request[_]): Session =
+    request.session - key
 
 }

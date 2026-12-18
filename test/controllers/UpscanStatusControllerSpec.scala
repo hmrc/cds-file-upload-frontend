@@ -111,6 +111,18 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
       }
     }
 
+    "redirect to error page" when {
+      "request file does not exist in response" in {
+        forAll(waitingGen) { case (_, _, response) =>
+          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response))
+          val result = controller(fakeDataRetrievalAction(answers)).onPageLoad("")(fakeRequest)
+
+          status(result) mustBe SEE_OTHER
+          redirectLocation(result) mustBe Some(routes.ErrorPageController.error.url)
+        }
+      }
+    }
+
     "redirect to the next page" when {
 
       "file upload is in an 'Uploaded' state" in {
