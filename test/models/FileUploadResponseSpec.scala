@@ -57,10 +57,8 @@ class FileUploadResponseSpec extends UnitSpec with XmlBehaviours {
     id = "fyr-993"
   )
 
-
   private val fileUploadSuccess =
-    Json.parse(
-      """{
+    Json.parse("""{
         | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
         | "state" : "success",
         | "filename" : "",
@@ -68,8 +66,7 @@ class FileUploadResponseSpec extends UnitSpec with XmlBehaviours {
         |}""".stripMargin)
 
   private val fileUploadFailed =
-    Json.parse(
-      """{
+    Json.parse("""{
         | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
         | "state" : "failed",
         | "filename" : "",
@@ -77,8 +74,7 @@ class FileUploadResponseSpec extends UnitSpec with XmlBehaviours {
         |}""".stripMargin)
 
   private val fileUploadUploaded =
-    Json.parse(
-      """{
+    Json.parse("""{
         | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
         | "state" : "uploaded",
         | "filename" : "",
@@ -86,8 +82,7 @@ class FileUploadResponseSpec extends UnitSpec with XmlBehaviours {
         |}""".stripMargin)
 
   private val fileUploadVirus =
-    Json.parse(
-      """{
+    Json.parse("""{
         | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
         | "state" : "virus",
         | "filename" : "",
@@ -95,8 +90,7 @@ class FileUploadResponseSpec extends UnitSpec with XmlBehaviours {
         |}""".stripMargin)
 
   private val fileUploadMimeType =
-    Json.parse(
-      """{
+    Json.parse("""{
         | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
         | "state" : "mimeType`",
         | "filename" : "",

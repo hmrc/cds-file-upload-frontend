@@ -22,7 +22,6 @@ import models.UnauthorisedReason.{UserEoriNotAllowed, UserIsAgent}
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 
-
 class UnauthorisedControllerISpec extends IntegrationSpec {
 
   "UnauthorisedController" when {

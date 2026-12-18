@@ -22,7 +22,6 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.{GET, POST}
 import play.api.test.Helpers.*
 
-
 class SignOutControllerISpec extends IntegrationSpec {
 
   "SignOutController" when {
