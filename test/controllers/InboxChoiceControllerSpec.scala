@@ -22,18 +22,18 @@ import forms.InboxChoiceForm.Values.{ExportsMessages, ImportsMessages}
 import forms.InboxChoiceForm.{InboxChoiceKey, Values}
 import models.requests.{AuthenticatedRequest, MessageFilterRequest, SignedInUser, VerifiedEmailRequest}
 import models.{AllMessages, ExportMessages, ImportMessages, MessageFilterTag, SecureMessageAnswers}
-import org.mockito.ArgumentMatchers.{any, eq as eqTo}
+import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatestplus.mockito.MockitoSugar.mock
 import play.api.data.Form
 import play.api.i18n.Messages
 import play.api.mvc.Request
-import play.api.test.Helpers.*
+import play.api.test.Helpers._
 import play.twirl.api.HtmlFormat
 import services.SecureMessageAnswersService
 import testdata.CommonTestData.{cacheId, eori, signedInUser, verifiedEmail}
 import views.html.messaging.inbox_choice
-import org.scalacheck.Arbitrary.*
+import org.scalacheck.Arbitrary._
 
 import scala.concurrent.Future
 

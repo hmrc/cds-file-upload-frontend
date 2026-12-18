@@ -17,17 +17,15 @@
 package controllers
 
 import forms.ChoiceForm
-import org.mockito.ArgumentMatchers.{any, eq as eqTo}
+import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.{reset, verify, when}
-import org.scalactic.Prettifier.default
 import org.scalatestplus.mockito.MockitoSugar.mock
 import play.api.data.Form
 import play.api.i18n.Messages
 import play.api.mvc.Request
-import play.api.test.Helpers.*
+import play.api.test.Helpers._
 import play.twirl.api.HtmlFormat
 import services.FileUploadAnswersService
-
 import scala.concurrent.Future
 import views.html.choice_page
 import play.api.test.Helpers
