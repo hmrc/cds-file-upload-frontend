@@ -19,18 +19,20 @@ package controllers
 import base.IntegrationSpec
 import models.SignOutReason.{SessionTimeout, UserAction}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{GET, POST}
+import play.api.test.Helpers.GET
 import play.api.test.Helpers.*
+import org.scalatest.matchers.should.Matchers.*
 
 class SignOutControllerISpec extends IntegrationSpec {
 
   "SignOutController" when {
 
-    "user action signs out" must {
+    "user signs out" must {
       "sign out" in {
         val request = FakeRequest(GET, routes.SignOutController.signOut(UserAction).url)
         val result = route(fakeApplication(), request).value
         status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value should include("cds-file-upload-service%2Fyou-have-signed-out")
       }
     }
 
@@ -39,6 +41,7 @@ class SignOutControllerISpec extends IntegrationSpec {
         val request = FakeRequest(GET, routes.SignOutController.signOut(SessionTimeout).url)
         val result = route(fakeApplication(), request).value
         status(result) mustEqual SEE_OTHER
+        redirectLocation(result).value should include("cds-file-upload-service%2Fwe-signed-you-out")
       }
     }
   }

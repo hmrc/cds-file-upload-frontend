@@ -16,13 +16,13 @@
 
 package controllers
 
-import base.IntegrationSpec
-import models.SignOutReason.{SessionTimeout, UserAction}
+import base.{IntegrationSpec, MessageSpec}
 import models.UnauthorisedReason.{UserEoriNotAllowed, UserIsAgent}
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import org.scalatest.matchers.should.Matchers.*
 
-class UnauthorisedControllerISpec extends IntegrationSpec {
+class UnauthorisedControllerISpec extends IntegrationSpec with MessageSpec {
 
   "UnauthorisedController" when {
 
@@ -31,6 +31,7 @@ class UnauthorisedControllerISpec extends IntegrationSpec {
         val request = FakeRequest(GET, routes.UnauthorisedController.onAgentKickOut(UserIsAgent).url)
         val result = route(fakeApplication(), request).value
         status(result) mustEqual OK
+        contentAsString(result) should include(messages("unauthorisedAgent.heading"))
       }
     }
 
@@ -39,6 +40,7 @@ class UnauthorisedControllerISpec extends IntegrationSpec {
         val request = FakeRequest(GET, routes.UnauthorisedController.onAgentKickOut(UserEoriNotAllowed).url)
         val result = route(fakeApplication(), request).value
         status(result) mustEqual OK
+        contentAsString(result) should include(messages("unauthorisedAgent.heading"))
       }
     }
   }
