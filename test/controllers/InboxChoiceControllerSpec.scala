@@ -18,10 +18,10 @@ package controllers
 
 import controllers.routes.SecureMessagingController
 import forms.InboxChoiceForm
-import forms.InboxChoiceForm.Values.ExportsMessages
+import forms.InboxChoiceForm.Values.{ExportsMessages, ImportsMessages}
 import forms.InboxChoiceForm.{InboxChoiceKey, Values}
 import models.requests.{AuthenticatedRequest, MessageFilterRequest, SignedInUser, VerifiedEmailRequest}
-import models.{AllMessages, ExportMessages, MessageFilterTag, SecureMessageAnswers}
+import models.{AllMessages, ExportMessages, ImportMessages, MessageFilterTag, SecureMessageAnswers}
 import org.mockito.ArgumentMatchers.{any, eq => eqTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatestplus.mockito.MockitoSugar.mock
@@ -81,6 +81,16 @@ class InboxChoiceControllerSpec extends ControllerSpecBase {
         val expectedFormWithErrors = InboxChoiceForm.form.bind(Map(InboxChoiceKey -> ExportsMessages))
         verify(inboxChoice).apply(eqTo(expectedFormWithErrors))(any[Request[_]], any[Messages])
       }
+
+      "cache contains filter choice - imports" in {
+        val result = controller(ImportMessages).onPageLoad()(fakeRequest)
+
+        status(result) mustBe OK
+
+        val expectedFormWithErrors = InboxChoiceForm.form.bind(Map(InboxChoiceKey -> ImportsMessages))
+        verify(inboxChoice).apply(eqTo(expectedFormWithErrors))(any[Request[_]], any[Messages])
+      }
+
     }
 
     "call inbox_choice_page template" in {

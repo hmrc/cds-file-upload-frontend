@@ -57,6 +57,46 @@ class FileUploadResponseSpec extends UnitSpec with XmlBehaviours {
     id = "fyr-993"
   )
 
+  private val fileUploadSuccess =
+    Json.parse("""{
+        | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
+        | "state" : "success",
+        | "filename" : "",
+        | "id" : "abc-211"
+        |}""".stripMargin)
+
+  private val fileUploadFailed =
+    Json.parse("""{
+        | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
+        | "state" : "failed",
+        | "filename" : "",
+        | "id" : "abc-211"
+        |}""".stripMargin)
+
+  private val fileUploadUploaded =
+    Json.parse("""{
+        | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
+        | "state" : "uploaded",
+        | "filename" : "",
+        | "id" : "abc-211"
+        |}""".stripMargin)
+
+  private val fileUploadVirus =
+    Json.parse("""{
+        | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
+        | "state" : "virus",
+        | "filename" : "",
+        | "id" : "abc-211"
+        |}""".stripMargin)
+
+  private val fileUploadMimeType =
+    Json.parse("""{
+        | "reference" : "31400000-8ce0-11bd-b23e-10b96e4ef00f",
+        | "state" : "mimeType`",
+        | "filename" : "",
+        | "id" : "abc-211"
+        |}""".stripMargin)
+
   "File Upload Response" should {
     "parse xml" in {
       val xml = <FileUploadResponse xmlns="hmrc:fileupload">
@@ -100,6 +140,41 @@ class FileUploadResponseSpec extends UnitSpec with XmlBehaviours {
     "generate the expected JSON" in {
       val json = Json.toJson(fileUpload1.as[FileUpload])
       json mustBe fileUpload1
+    }
+  }
+
+  "A conversion from a 'FileUpload' Success instance" should {
+    "generate the expected JSON" in {
+      val json = Json.toJson(fileUploadSuccess.as[FileUpload])
+      json mustBe fileUploadSuccess
+    }
+  }
+
+  "A conversion from a 'FileUpload' Failed instance" should {
+    "generate the expected JSON" in {
+      val json = Json.toJson(fileUploadFailed.as[FileUpload])
+      json mustBe fileUploadFailed
+    }
+  }
+
+  "A conversion from a 'FileUpload' Uploaded instance" should {
+    "generate the expected JSON" in {
+      val json = Json.toJson(fileUploadUploaded.as[FileUpload])
+      json mustBe fileUploadUploaded
+    }
+  }
+
+  "A conversion from a 'FileUpload' Virus instance" should {
+    "generate the expected JSON" in {
+      val json = Json.toJson(fileUploadVirus.as[FileUpload])
+      json mustBe fileUploadVirus
+    }
+  }
+
+  "A conversion from a 'FileUpload' MimeType instance" should {
+    "generate the expected JSON" in {
+      val json = Json.toJson(fileUploadMimeType.as[FileUpload])
+      json mustBe fileUploadMimeType
     }
   }
 
