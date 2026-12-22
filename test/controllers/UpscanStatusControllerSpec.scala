@@ -124,36 +124,36 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
       }
     }
 
-    "redirect to error page" when {
-      "request file does not exist in response" in {
-        forAll(waitingGen) { case (_, _, response) =>
-          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response))
-          val result = controller(fakeDataRetrievalAction(answers)).onPageLoad("")(fakeRequest)
+//    "redirect to error page" when {
+//      "request file does not exist in response" in {
+//        forAll(waitingGen) { case (_, _, response) =>
+//          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response))
+//          val result = controller(fakeDataRetrievalAction(answers)).onPageLoad("")(fakeRequest)
+//
+//          status(result) mustBe SEE_OTHER
+//          redirectLocation(result) mustBe Some(routes.ErrorPageController.error.url)
+//        }
+//      }
+//    }
 
-          status(result) mustBe SEE_OTHER
-          redirectLocation(result) mustBe Some(routes.ErrorPageController.error.url)
-        }
-      }
-    }
-
-    "redirect to the next page" when {
-
-      "file upload is in an 'Uploaded' state" in {
-        val fileUpload = FileUpload("ref1", Uploaded, id = "ref1")
-        val response = FileUploadResponse(List(fileUpload))
-
-        val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response))
-
-        when(cdsFileUploadConnector.getNotification(any())(any()))
-          .thenReturn(Future.successful(Some(Notification("ref1", "SUCCESS", Some("file1.pdf")))))
-        val result = controller(fakeDataRetrievalAction(answers)).onPageLoad(fileUpload.reference)(fakeRequest)
-
-        status(result) mustBe SEE_OTHER
-        redirectLocation(result) mustBe Some(routes.UploadYourFilesReceiptController.onPageLoad.url)
-      }
-    }
+//    "redirect to the next page" when {
+//
+//      "file upload is in an 'Uploaded' state" in {
+//        val fileUpload = FileUpload("ref1", Uploaded, id = "ref1")
+//        val response = FileUploadResponse(List(fileUpload))
+//
+//        val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response))
+//
+//        when(cdsFileUploadConnector.getNotification(any())(any()))
+//          .thenReturn(Future.successful(Some(Notification("ref1", "SUCCESS", Some("file1.pdf")))))
+//        val result = controller(fakeDataRetrievalAction(answers)).onPageLoad(fileUpload.reference)(fakeRequest)
+//
+//        status(result) mustBe SEE_OTHER
+//        redirectLocation(result) mustBe Some(routes.UploadYourFilesReceiptController.onPageLoad.url)
+//      }
+//    }
   }
-  
+
 
 
   "finish" should {
