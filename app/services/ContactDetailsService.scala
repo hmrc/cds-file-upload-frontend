@@ -32,17 +32,17 @@ class ContactDetailsService @Inject()(customsDeclarationsService: CustomsDeclara
                                       answersService: FileUploadAnswersService)(implicit ec: ExecutionContext) extends Logging {
 
   def uploadContactDetails(request: MrnRequest[AnyContent], contactDetails: ContactDetails)(using HeaderCarrier): Future[Either[Throwable, Unit]] =
-    request.userAnswers.fileUploadJourneyId match {
+    request.userAnswers.batchId match {
       case None =>
-        Future.successful(Left(new IllegalStateException("No fileUploadJourneyId in the session")))
-      case Some(fileUploadJourneyId) =>
-        uploadContactDetails(request, fileUploadJourneyId, contactDetails)
+        Future.successful(Left(new IllegalStateException("No batchId in the session")))
+      case Some(batchId) =>
+        uploadContactDetails(request, batchId, contactDetails)
     }
 
-  private def uploadContactDetails(request: MrnRequest[AnyContent], fileUploadJourneyId: String, contactDetails: ContactDetails)(
+  private def uploadContactDetails(request: MrnRequest[AnyContent], batchId: String, contactDetails: ContactDetails)(
     using HeaderCarrier
   ): Future[Either[Throwable, Unit]] =
-    customsDeclarationsService.initiateSingleFileBatch(request.eori, request.mrn, fileUploadJourneyId).flatMap { fileUploadResponse =>
+    customsDeclarationsService.initiateSingleFileBatch(request.eori, request.mrn, batchId).flatMap { fileUploadResponse =>
       fileUploadResponse.files match {
         case FileUpload(_, Waiting(uploadRequest), _, _) :: Nil =>
           upscanConnector.upload(uploadRequest, contactDetails).flatMap { response =>
