@@ -62,6 +62,13 @@ class ChoiceControllerSpec extends ControllerSpecBase {
       status(result) mustBe OK
     }
 
+    "return Ok (200) response and remove cacheId from answersService" in {
+      when(answersService.remove(any[String], any[String])).thenReturn(Future.successful(()))
+      val result = controller.onPageLoad()(fakeRequest.withSession(("ANSWER_CACHE_ID", "someid")))
+
+      status(result) mustBe OK
+    }
+
     "call choice_page template" in {
       controller.onPageLoad()(fakeRequest).futureValue
 

@@ -109,7 +109,7 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
 
     "load the view" when {
       "request file exists in response" in {
-        val fileUpload = FileUpload("ref1", Waiting(UploadRequest("href", Map.empty)), filename="name", id = "ref1")
+        val fileUpload = FileUpload("ref1", Waiting(UploadRequest("href", Map.empty)), filename = "name", id = "ref1")
         val fileUploadResponse = FileUploadResponse(List(fileUpload))
         when(mockCustomsDeclarationsService.initiateSingleFileBatch(any(), any(), any())(using any()))
           .thenReturn(Future.successful(fileUploadResponse))
@@ -124,55 +124,37 @@ class UpscanStatusControllerSpec extends ControllerSpecBase with SfusMetricsMock
       }
     }
 
-//    "load the view" when {
-//      "uploaded.size is more than maximum" in {
-//
-//        forAll(waitingGen) { case (_, _, response) =>
-//          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
-//
-//          val result = controller(fakeDataRetrievalAction(answers)).onPageLoad(fakeRequest)
-//
-//          status(result) mustBe OK
-//        }
-//      }
-//    }
+    "redirect to error page" when {
+      "request file does not exist in response" in {
+        forAll(waitingGen) { case (_, _, response) =>
+          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response))
+          val result = controller(fakeDataRetrievalAction(answers)).onPageLoad("")(fakeRequest)
 
-//    "redirect to error page" when {
-//      "unexpected response returned from initiate" in {
-//
-//        val fileUploadResponse = FileUploadResponse(files = Nil)
-//        when(mockCustomsDeclarationsService.initiateSingleFileBatch(any(), any(), any())(using any()))
-//          .thenReturn(Future.successful(fileUploadResponse))
-//
-//        forAll(waitingGen) { case (_, _, response) =>
-//          val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
-//
-//          val result = controller(fakeDataRetrievalAction(answers)).onPageLoad(fakeRequest)
-//
-//          status(result) mustBe SEE_OTHER
-//          redirectLocation(result) mustBe Some(routes.ErrorPageController.error.url)
-//
-//        }
-//      }
-//    }
+          status(result) mustBe SEE_OTHER
+          redirectLocation(result) mustBe Some(routes.ErrorPageController.error.url)
+        }
+      }
+    }
 
-//    "redirect to the next page" when {
-//
-//      "file upload is in an 'Uploaded' state" in {
-//        val fileUpload = FileUpload("ref1", Uploaded, id = "ref1")
-//        val response = FileUploadResponse(List(fileUpload))
-//
-//        val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response), batchId = Some(batchId))
-//
-//        when(cdsFileUploadConnector.getNotification(any())(any()))
-//          .thenReturn(Future.successful(Some(Notification("ref1", "SUCCESS", Some("file1.pdf")))))
-//        val result = controller(fakeDataRetrievalAction(answers)).onPageLoad()(fakeRequest)
-//
-//        status(result) mustBe SEE_OTHER
-//        redirectLocation(result) mustBe Some(routes.UploadYourFilesReceiptController.onPageLoad.url)
-//      }
-//    }
+    "redirect to the next page" when {
+
+      "file upload is in an 'Uploaded' state" in {
+        val fileUpload = FileUpload("ref1", Uploaded, id = "ref1")
+        val response = FileUploadResponse(List(fileUpload))
+
+        val answers = FileUploadAnswers(eori, cacheId, fileUploadResponse = Some(response))
+
+        when(cdsFileUploadConnector.getNotification(any())(any()))
+          .thenReturn(Future.successful(Some(Notification("ref1", "SUCCESS", Some("file1.pdf")))))
+        val result = controller(fakeDataRetrievalAction(answers)).onPageLoad(fileUpload.reference)(fakeRequest)
+
+        status(result) mustBe SEE_OTHER
+        redirectLocation(result) mustBe Some(routes.UploadYourFilesReceiptController.onPageLoad.url)
+      }
+    }
   }
+  
+
 
   "finish" should {
     "redirect to UpscanStatusController onPageLoad if uploaded files is empty" in {
